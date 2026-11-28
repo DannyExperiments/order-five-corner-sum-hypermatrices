@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lo}{\ell}
+\title{Counting corner-sum hypermatrices of order five}
+\date{}
+\begin{document}
+\begin{abstract}
+We enumerate all corner-sum hypermatrices of order five on fixed coordinate
+axes. The exact cardinality is $431\,712\,278\,366$. A transfer recurrence
+counts paths through the admissible planes. A separate encoding gives the
+same cardinality as the number of ideals of a poset on 112 thresholds.
+Both computations reproduce the four preceding entries of Carnevale and
+O'Brien's table.
+\end{abstract}
+\maketitle
+
+\section{The count}
+Carnevale and O'Brien introduce the lattice $\mathcal C_n$ of corner-sum
+hypermatrices and list its first four cardinalities in Section~7 of
+\cite{carnevale}. Their order-five entry is blank.
+\begin{theorem}
+On fixed coordinate axes, $|\mathcal C_5|=431\,712\,278\,366$.
+\end{theorem}
+
+Here is the exact definition used in the calculation. An array $C$ assigns
+an integer to every point of $\{0,\ldots,n\}^3$. Its value on any coordinate-zero
+face is zero. On a coordinate-$n$ face it is the product of the other two
+coordinates. Along each unit edge oriented in an increasing coordinate
+direction, the two fixed coordinates $a,b$ determine the interval of
+allowed increments
+\[
+  [\lo(a,b),h(a,b)]=[\max(0,a+b-n),\min(a,b)].
+\]
+These are the conditions of Definition~3.1 of \cite{carnevale}. We retain
+each admissible assignment, including all its labels. Distinct assignments
+related by a permutation of the axes count separately.
+
+\section{A transfer through planes}
+Fix the first coordinate $i$. At second coordinate $j$, a row is a word
+$(r_0,\ldots,r_n)$ with $r_0=0$, $r_n=ij$ and successive increments in
+$[\lo(i,j),h(i,j)]$. To generate it, enumerate all words of $n$ increments
+in that interval whose sum is $ij$, then take prefix sums. For adjacent
+rows $r,s$ in increasing order of $j$, require
+\[
+   \lo(i,k)\le s_k-r_k\le h(i,k)\qquad(0\le k\le n).
+\]
+Starting at $j=0$ and appending one compatible row at a time enumerates a
+set $\mathcal P_i$ of planes. A plane uniquely determines its rows and
+increments. Every legal plane is visited once, and the row conditions
+at $j=0,n$ give the two remaining prescribed boundary rows.
+
+For $A\in\mathcal P_{i-1}$ and $B\in\mathcal P_i$, write $A\to B$ when
+$\lo(j,k)\le B(j,k)-A(j,k)\le h(j,k)$ for every interior site $(j,k)$.
+This check suffices on the full plane: on the edges $j=0$ or $k=0$ the
+increment is zero, on $j=n$ it is $k$, and on $k=n$ it is $j$. These
+increments are the unique allowed boundary values. Thus a path of legal
+planes from $i=0$ through $i=n$ is exactly one corner-sum hypermatrix,
+and every such hypermatrix gives one path. The initial plane is zero and
+the terminal plane has entries $jk$.
+
+Let $w_0(0)=1$ and $w_i(B)=\sum_{A\to B}w_{i-1}(A)$.
+By induction, $w_i(B)$ counts the legal partial arrays ending at $B$.
+The terminal weight is the desired cardinality. At order five the stages
+give the following intermediate checks.
+\[
+\begin{array}{r|r|r}
+ i & |\mathcal P_i| & \sum_{B\in\mathcal P_i}w_i(B)\\\hline
+ 0&1&1\\
+ 1&429&429\\
+ 2&12\,844&1\,436\,794\\
+ 3&12\,844&3\,229\,445\,598\\
+ 4&429&431\,712\,278\,366\\
+ 5&1&431\,712\,278\,366
+\end{array}
+\]
+The program \texttt{planes.py} stores the set of predecessors compatible
+at each site as a bit mask. Intersection over sites gives the admissible
+predecessors. To sum their weights, let $S_d$ contain exactly the planes
+whose weight has binary digit $d$ set. For a predecessor set $P$ the
+answer is $\sum_d 2^d|P\cap S_d|$. All integers have arbitrary precision.
+
+\section{An independent order-ideal computation}
+A second description gives a check on both the admissibility constraints
+and the arithmetic. On a coordinate line with fixed coordinates $a,b$,
+a variable site at position $t$ has value bounded below by
+$\max(t\lo,ab-(n-t)h)$ and above by $\min(th,ab-(n-t)\lo)$, using the
+two specified endpoints. At a site $p$, intersect the three such intervals;
+call the result $[L_p,H_p]$. Introduce a Boolean $X_{p,s}$ for
+$L_p<s\le H_p$, meaning $C(p)\ge s$. Thresholds $s\le L_p$ are true
+and thresholds above $H_p$ are false. Consecutive thresholds at each site
+are nested. For a forward edge $p\to q$ with allowed increment in $[\lo,h]$,
+impose the implications
+\[
+ X_{p,s}\Longrightarrow X_{q,s+\lo},\qquad
+ X_{q,s}\Longrightarrow X_{p,s-h}.
+\]
+Each legal array gives a closed set of true thresholds. Conversely, initial
+segments at each site recover $C(p)$, and using the greatest true
+threshold on either side gives both edge inequalities. The implementation
+checks that all fixed lower bounds satisfy every edge and that a free true
+threshold can never imply an out-of-range upper threshold. This includes
+the case in which no free threshold is true at a site.
+
+Order the free thresholds so that each implication points down. The
+implementation takes transitive closure and checks antisymmetry for every
+order computed here. The closed sets are then precisely the ideals.
+For a remaining induced poset $S$ and $x\in S$, ideals containing $x$
+must contain $\mathord{\downarrow}x$, whereas those omitting $x$ must omit
+$\mathord{\uparrow}x$. Hence their number is
+\[
+ I(S)=I(S\setminus{\downarrow}x)+I(S\setminus{\uparrow}x),\qquad I(\emptyset)=1,
+\]
+where the closures are taken inside $S$. Counts multiply across
+comparability components. This recursion and the transfer gave identical
+results:
+\[
+\begin{array}{c|rrrrr}
+n&1&2&3&4&5\\\hline
+\text{free thresholds}&0&1&8&36&112\\
+|\mathcal C_n|&1&2&35&62\,858&431\,712\,278\,366
+\end{array}
+\]
+Together with the path bijection, the exhaustive recurrence and its
+reproducible implementation prove the finite count. A third computation,
+\texttt{columns.py}, sweeps vertical lines using a changing row of column
+identifiers. It also reproduced all five values. Supplying a proposed
+order-five count smaller by one causes its comparison to fail.
+
+\paragraph{Scope.} This fills one entry in the authors' table. Their
+order-five alternating-sign hypermatrix and planar alternating-sign
+hypermatrix rows count different classes. A literature search through
+November 29, 2026 located no earlier public evaluation of this entry.
+The general enumeration is open in the sources checked.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

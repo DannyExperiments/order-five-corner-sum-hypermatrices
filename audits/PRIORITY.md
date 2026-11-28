@@ -1,0 +1,7 @@
+# Priority review
+
+Search cutoff November 29, 2026. Carnevale and O’Brien introduced the corner-sum Latin lattice. Section 7 gives 1, 2, 35 and 62,858 at orders one through four. The next cell in that row is empty. The order-five figures 852,960 and 14,366,880 in neighboring rows count alternating sign hypermatrices and planar alternating sign hypermatrices, respectively. [Source, Definition 3.1 and §7](https://arxiv.org/html/2605.25727v1#S7)
+
+The searches covered the exact integer and its formatted variants, the previously known prefix, the object name, author names, preprints, author talks, public code and benchmark PRs, and OEIS. We also checked the equivalent monotone-hypertriangle model. The different Latin-like square lattice in §5 and the Dedekind–MacNeille completion of the Latin-square poset do not identify the same count at this order. Theorem 5.2 rules out the latter identification. OEIS A144017 is the sequence for alternating sign hypermatrices. [Original article](https://arxiv.org/abs/2605.25727) · [Equivalent model, §6](https://arxiv.org/html/2605.25727v1#S6) · [OEIS A144017](https://oeis.org/A144017) · [April 2025 author meeting](https://www.mic.ul.ie/4th-Irish-Linear-Algebra-and-Matrix-Theory-Meeting)
+
+No earlier public evaluation of this exact labeled order-five cell was located. Confidence is moderate because unpublished calculations, unindexed material and unrecognized equivalent formulations can predate a search. The result extends a published table. The general structural problems in the source have separate status.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this version of the computation and its accompanying manuscript."
+title: "Counting corner-sum hypermatrices of order five"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24636062"
+repository-code: "https://github.com/DannyExperiments/order-five-corner-sum-hypermatrices"
+keywords:
+  - corner-sum hypermatrices
+  - Latin squares
+  - distributive lattices
+  - order ideals
+  - exact enumeration

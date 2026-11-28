@@ -1,0 +1,5 @@
+1 0 1 CacheInfo(hits=0, misses=1, maxsize=None, currsize=1)
+2 1 2 CacheInfo(hits=1, misses=2, maxsize=None, currsize=2)
+3 8 35 CacheInfo(hits=19, misses=20, maxsize=None, currsize=20)
+4 36 62858 CacheInfo(hits=1428, misses=1429, maxsize=None, currsize=1429)
+5 112 431712278366 CacheInfo(hits=4498673, misses=4498674, maxsize=None, currsize=4498674)
